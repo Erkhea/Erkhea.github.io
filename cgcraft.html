@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="CGCraft is a Minecraft-inspired 2D sandbox game developed in Python for the Casio fx-CG100.">
+    <title>CGCraft — Erkhea</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="Favicon/car.jpg">
+</head>
+
+<body>
+<nav aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Erkhea, home">erkhea<span class="brand-dot">.</span></a>
+    <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects <span aria-hidden="true">↗</span></a></li>
+    </ul>
+</nav>
+
+<main class="cgcraft-main">
+    <header class="cgcraft-hero">
+        <a class="cgcraft-back" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
+        <p class="eyebrow"><span class="status-dot"></span> PYTHON · CASIO FX-CG100 · GAME DEVELOPMENT</p>
+        <h1>CG<span>Craft</span></h1>
+        <p class="cgcraft-tagline">A sandbox game, engineered for a calculator.</p>
+        <p class="cgcraft-lead">
+            CGCraft is a Minecraft-inspired 2D sandbox game developed in Python for the Casio fx-CG100.
+            It brings together generated terrain, block-based worlds and a custom renderer for a small,
+            resource-constrained screen.
+        </p>
+        <div class="cgcraft-facts" aria-label="Project details">
+            <span>Independent project</span>
+            <span>Python</span>
+            <span>2D sandbox</span>
+            <span>Casio fx-CG100</span>
+        </div>
+    </header>
+
+    <section class="cgcraft-overview">
+        <div class="section-label"><span>01</span> THE IDEA</div>
+        <div class="cgcraft-overview-copy">
+            <h2>A bigger world<br>for a tiny screen.</h2>
+            <div>
+                <p>
+                    The challenge was to make a world that could be generated, explored and changed
+                    on hardware with far tighter limits than a typical computer. Instead of storing
+                    one enormous map, CGCraft organises the world into smaller chunks and builds
+                    terrain through procedural systems.
+                </p>
+                <p>
+                    The project brings together world generation, data structures, rendering,
+                    player movement and performance-aware design in one game.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgcraft-systems">
+        <div class="section-label"><span>02</span> SYSTEMS IN THE GAME</div>
+        <h2>How the world comes together</h2>
+        <div class="cgcraft-grid">
+            <article class="cgcraft-card">
+                <span class="cgcraft-card-number">01 / WORLD GENERATION</span>
+                <h3>Procedural terrain</h3>
+                <p>
+                    Terrain is generated rather than placed by hand. Project notes describe noise-based
+                    terrain, climate-influenced biome selection, 12 biome types, rivers and lakes.
+                </p>
+            </article>
+            <article class="cgcraft-card">
+                <span class="cgcraft-card-number">02 / WORLD STRUCTURE</span>
+                <h3>Chunk-based design</h3>
+                <p>
+                    The world is divided into smaller chunks to manage generation and rendering.
+                    The documented configuration uses 16 blocks horizontally and 96 blocks vertically,
+                    with coordinate-based lookup and caching.
+                </p>
+            </article>
+            <article class="cgcraft-card">
+                <span class="cgcraft-card-number">03 / RENDERING</span>
+                <h3>World to screen</h3>
+                <p>
+                    A block renderer maps world positions to the calculator display. Camera movement,
+                    visible areas and screen boundaries all have to work together on a compact screen.
+                </p>
+            </article>
+            <article class="cgcraft-card">
+                <span class="cgcraft-card-number">04 / PLAYER SYSTEMS</span>
+                <h3>Movement & interaction</h3>
+                <p>
+                    The documented design includes player movement, collision with blocks, and
+                    breaking or placing blocks to make the generated world interactive.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="cgcraft-notes">
+        <div class="section-label"><span>03</span> ENGINEERING NOTES</div>
+        <div class="cgcraft-notes-grid">
+            <div>
+                <h2>Working within limits.</h2>
+                <p>
+                    Chunking and caching help reduce repeated work, while memory and rendering
+                    constraints shape how the game can generate and display its world.
+                </p>
+            </div>
+            <div class="cgcraft-note">
+                <h3>What I'm still checking</h3>
+                <p>
+                    Earlier development notes flagged that some climate and biome calculations used
+                    only the X coordinate, which could create horizontal bands. The notes don't confirm
+                    whether this has changed in the current build.
+                </p>
+                <p>
+                    Historical performance measurements were from a desktop, not the calculator.
+                    They are not presented here as fx-CG100 benchmarks.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cgcraft-footer-link">
+        <a class="button button-primary" href="projects.html">Back to projects <span aria-hidden="true">↗</span></a>
+    </div>
+</main>
+
+<footer>
+    <a class="brand footer-brand" href="index.html">erkhea<span class="brand-dot">.</span></a>
+    <p>Made with curiosity, HTML, CSS &amp; JavaScript.</p>
+    <a href="mailto:Erkhea@protonmail.com">Erkhea@protonmail.com <span aria-hidden="true">↗</span></a>
+    <small>© 2026 Erkhea</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
