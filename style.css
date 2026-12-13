@@ -1105,6 +1105,26 @@ footer small {
     padding: 76px 28px 88px;
 }
 
+.project-title-row {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.project-source-link {
+    color: var(--ink);
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.project-source-link:hover,
+.project-source-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
 .aimstar-hero .eyebrow {
     margin-bottom: 18px;
 }
