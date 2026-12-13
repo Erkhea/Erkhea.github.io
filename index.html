@@ -3,105 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Erkhea | Portfolio</title>
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="Erkhea is a developer from the UK who enjoys building software, websites and games.">
+    <title>Erkhea — Developer &amp; Creative Builder</title>
 
     <link rel="stylesheet" href="style.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/jpg" href="Favicon/car.jpg">
 </head>
 
 <body>
-
-<nav>
+<nav aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="Erkhea, home">erkhea<span class="brand-dot">.</span></a>
     <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="projects.html">Projects</a></li>
+        <li><a href="projects.html">Projects <span aria-hidden="true">↗</span></a></li>
     </ul>
 </nav>
 
-<header>
+<main id="top">
+    <header class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> Developer based in the UK</p>
+            <h1>Hi, I’m <span id="name">Erkhea</span>.<br>I like making things <span class="heading-accent">fun.</span></h1>
+            <p class="hero-intro">I build software, websites and little experiments on the internet. Always learning, always making something new.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/Erkhea" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
 
-    <h1>Hi, I'm <span id="name">Erkhea</span></h1>
+        <div class="hero-visual">
+            <aside class="code-card" aria-label="Python code and terminal">
+                <div class="code-card-top"><span></span><span></span><span></span><span class="code-file">main.py</span></div>
+                <div class="code-card-body">
+                    <p><span class="code-line">01</span> <span class="code-purple">while</span> <span class="code-muted">curious</span>:</p>
+                    <p><span class="code-line">02</span> &nbsp;&nbsp;<span class="code-blue">keep_building</span>()</p>
+                    <p><span class="code-line">03</span> &nbsp;&nbsp;<span class="code-blue">keep_learning</span>()</p>
+                </div>
+                <div class="terminal-card">
+                    <p><span class="terminal-prompt">erkhea@portfolio:~$</span> whoami</p>
+                    <p class="terminal-output">developer · student · always learning</p>
+                </div>
+            </aside>
+        </div>
+        <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> A LITTLE ABOUT ME</a>
+    </header>
 
-    <p>
-        15-year-old developer from the UK with a passion for creating software,
-        web pages and building projects that improve my skills every day.
-    </p>
+    <section id="about" class="content-section">
+        <div class="section-label"><span>01</span> A LITTLE ABOUT ME</div>
+        <div class="about-layout">
+            <h2>Curiosity is<br>my favourite tool.</h2>
+            <div class="about-copy">
+                <p>I’m a developer who enjoys turning ideas into things people can use. I like exploring different corners of programming—from web development to game creation—and learning something new with every project.</p>
+                <p>I also have a creative side: I’ve worked with Adobe Creative Cloud on graphic design, video editing and digital media. Bringing that visual thinking into the things I build is one of my favourite parts of making projects.</p>
+                <p>Whether I’m coding or gaming, I enjoy the same challenge: work through a problem, learn from it, and make the next attempt better.</p>
+            </div>
+        </div>
+    </section>
 
-    <a href="https://github.com/Erkhea" target="_blank" class="button">
-        View GitHub
-    </a>
+    <section id="skills" class="content-section skills-section">
+        <div class="section-label"><span>02</span> THINGS I BRING</div>
+        <div class="skills-heading">
+            <h2>Tools &amp; strengths</h2>
+            <p>A mix of things I’m learning and qualities I bring to a team.</p>
+        </div>
+        <div class="skill-list">
+            <span>Python</span>
+            <span>HTML &amp; CSS</span>
+            <span>Creative thinking</span>
+            <span>Teamwork</span>
+            <span>Communication</span>
+            <span>Organisation</span>
+            <span>Always learning <span aria-hidden="true">↗</span></span>
+        </div>
+    </section>
 
-</header>
+    <section class="next-step">
+        <div>
+            <p class="eyebrow">GOT A MINUTE?</p>
+            <h2>Come see what I’ve been making.</h2>
+        </div>
+        <a class="button button-light" href="projects.html">Browse projects <span aria-hidden="true">↗</span></a>
+    </section>
+</main>
 
-<section id="about">
-
-<h2>About Me</h2>
-
-<div class="card">
-
-<p>
-I'm a 15-year-old developer passionate about creating software and building projects that challenge my skills. 
-I enjoy exploring different areas of programming, from web development to game creation, and I'm constantly 
-learning new technologies to improve as a developer.
-</p>
-
-
-<p>
-Alongside programming, I have experience in digital media creation and design. 
-I am familiar with the Adobe Creative Cloud suite and have developed skills in 
-areas such as graphic design, video editing, and creative content production. 
-This allows me to combine technical development with strong visual and creative 
-elements when building projects.    
-</p>
-
-
-<p>
-My long-term goal is to pursue a career in software development, 
-creating useful and creative applications while continuing to grow 
-my knowledge and experience.
-</p>
-
-
-<p>
-Outside of coding, I enjoy competitive gaming, which has helped me develop skills such as problem-solving,
-teamwork, and dedication. I believe the same mindset applies to programming — learning from challenges and
-continuously improving.
-</p>
-
-</div>
-
-</section>
-
-<section id="skills">
-
-<h2>Skills</h2>
-
-<div class="grid">
-
-<div class="card">Teamwork</div>
-
-<div class="card">Organisation</div>
-
-<div class="card">Creativity</div>
-
-<div class="card">Fast Learner</div>
-
-<div class="card">Communication</div>
-
-<div class="card">Python, HTML & CSS</div>
-
-</div>
-
-</section>
-
-<footer>
-    <p>© 2026 Erkhea • Built with HTML, CSS & JS</p>
-    <p>Contact: <a href="mailto:Erkhea@protonmail.com">Erkhea@protonmail.com</a></p>
+<footer id="contact">
+    <a class="brand footer-brand" href="#top">erkhea<span class="brand-dot">.</span></a>
+    <p>Made with curiosity, HTML, CSS &amp; JavaScript.</p>
+    <a href="mailto:Erkhea@protonmail.com">Erkhea@protonmail.com <span aria-hidden="true">↗</span></a>
+    <small>© 2026 Erkhea</small>
 </footer>
 
 <script src="script.js"></script>
