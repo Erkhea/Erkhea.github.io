@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#faf6f8">
+    <meta name="description" content="AimStar is an experimental Python computer-vision project for Rainbow Six Siege.">
+    <title>AimStar — Erkhea</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="Favicon/car.jpg">
+</head>
+
+<body>
+<nav aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Erkhea, home">erkhea<span class="brand-dot">.</span></a>
+    <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+    </ul>
+</nav>
+
+<main class="aimstar-main">
+    <header class="aimstar-hero">
+        <a class="aimstar-back" href="projects.html">All projects</a>
+        <p class="eyebrow"><span class="status-dot"></span> COMPUTER VISION · PYTHON · YOLO26N · TENSORRT-RTX FP16</p>
+        <h1>Aim<span>Star</span></h1>
+        <p class="aimstar-tagline">Real-time vision, engineered around a GPU pipeline.</p>
+        <p class="aimstar-lead">
+            AimStar is an experimental game-vision project built around Rainbow Six Siege.
+            It explores screen capture, image processing, YOLO object detection, graphical
+            overlays and replacing inference backends without rewriting the surrounding application.
+        </p>
+        <div class="aimstar-facts" aria-label="Project details">
+            <span>Computer Vision</span>
+            <span>Python</span>
+            <span>YOLO26n</span>
+            <span>TensorRT-RTX FP16</span>
+        </div>
+        <a class="button button-primary" href="https://github.com/Erkhea/R6-Recoil-AI-Softaim" target="_blank" rel="noopener noreferrer">
+            View repository
+        </a>
+    </header>
+
+    <section class="aimstar-section">
+        <div class="section-label"><span>01</span> THE PIPELINE</div>
+        <div class="aimstar-overview">
+            <h2>More than<br>a model.</h2>
+            <div>
+                <p>
+                    The project was built as a complete application pipeline rather than an isolated
+                    model demo. It connects screen capture, preprocessing, inference, postprocessing,
+                    non-maximum suppression, target selection and an interface for visualising results.
+                </p>
+                <p>
+                    Working on it required measuring where time was actually spent, especially when
+                    the detection model was fast but the complete application showed much more variable latency.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="aimstar-section">
+        <div class="section-label"><span>02</span> MODEL &amp; OPTIMISATION</div>
+        <h2 class="aimstar-section-title">Replacing the backend, preserving the pipeline.</h2>
+        <div class="aimstar-model-grid">
+            <article class="aimstar-card">
+                <span class="aimstar-card-number">01 / MODEL</span>
+                <h3>YOLO inference</h3>
+                <p>
+                    Development used a trained object-detection model and processed captured game imagery
+                    to identify objects of interest.
+                </p>
+            </article>
+            <article class="aimstar-card">
+                <span class="aimstar-card-number">02 / FP16 ONNX</span>
+                <h3>Format conversion</h3>
+                <p>
+                    The model was converted to FP16 ONNX as an intermediate step before TensorRT optimisation.
+                </p>
+            </article>
+            <article class="aimstar-card">
+                <span class="aimstar-card-number">03 / TENSORRT</span>
+                <h3>GPU-optimised inference</h3>
+                <p>
+                    The optimised model was run with TensorRT-RTX 1.6.1.120 using FP16 precision.
+                </p>
+            </article>
+            <article class="aimstar-card aimstar-interface-card">
+                <span class="aimstar-card-number">VERIFIED MODEL INTERFACE</span>
+                <dl>
+                    <div><dt>Input</dt><dd>images · [1, 3, 384, 640] · FP16</dd></div>
+                    <div><dt>Output</dt><dd>output0 · [1, 6, 5040] · FP16</dd></div>
+                </dl>
+            </article>
+        </div>
+    </section>
+
+    <section class="aimstar-section">
+        <div class="section-label"><span>03</span> PERFORMANCE</div>
+        <div class="aimstar-performance">
+            <div>
+                <h2>Measuring the whole system.</h2>
+                <p>
+                    Standalone inference was benchmarked on an RTX 3060 12GB.
+                    FP16 improved median standalone latency compared with FP32.
+                </p>
+            </div>
+            <div class="aimstar-metrics" aria-label="Inference benchmark results">
+                <article>
+                    <strong>42.7</strong>
+                    <span>FP32 queries/sec</span>
+                    <small>23.76 ms median</small>
+                </article>
+                <article>
+                    <strong>60.6</strong>
+                    <span>FP16 queries/sec</span>
+                    <small>15.79 ms median</small>
+                </article>
+            </div>
+        </div>
+        <div class="aimstar-pipeline-metrics">
+            <p><span>12.60 ms</span> median inference</p>
+            <p><span>36.51 ms</span> median full pipeline</p>
+            <p><span>183.59 ms</span> maximum full pipeline</p>
+        </div>
+    </section>
+
+    <section class="aimstar-section aimstar-showcase">
+        <div class="section-label"><span>04</span> SHOWCASE</div>
+        <div class="aimstar-gallery">
+            <figure class="aimstar-shot aimstar-shot-interface">
+                <img src="aimstar-interface.png" alt="AimStar configuration interface" width="975" height="483">
+                <figcaption>Configuration interface</figcaption>
+            </figure>
+            <figure class="aimstar-shot aimstar-shot-status">
+                <img src="aimstar-status.png" alt="AimStar system status display" width="218" height="163">
+                <figcaption>Status display</figcaption>
+            </figure>
+            <figure class="aimstar-shot aimstar-shot-detection">
+                <img src="aimstar-detection.png" alt="AimStar detection overlay example" width="299" height="269">
+                <figcaption>Detection visualisation</figcaption>
+            </figure>
+            <figure class="aimstar-shot aimstar-shot-performance">
+                <img src="aimstar-performance.png" alt="AimStar performance tab showing FPS and per-stage timing statistics" width="458" height="214">
+                <figcaption>Performance tab and per-stage timings</figcaption>
+            </figure>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <a class="brand footer-brand" href="index.html">erkhea<span class="brand-dot">.</span></a>
+    <p>Made with curiosity, HTML, CSS &amp; JavaScript.</p>
+    <a href="mailto:Erkhea@protonmail.com">Erkhea@protonmail.com</a>
+    <small>© 2026 Erkhea</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
