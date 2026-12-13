@@ -20,16 +20,6 @@ Visit the live site: [erkhea.github.io](https://erkhea.github.io/)
 
 There is no build step or package installation required.
 
-## Preview locally
-
-Open `index.html` in a browser, or start a local server from the project folder:
-
-```sh
-python -m http.server 8000
-```
-
-Then visit [http://localhost:8000](http://localhost:8000).
-
 ## Project files
 
 ```text
@@ -37,6 +27,7 @@ index.html
 projects.html
 cgcraft.html
 blockaid.html
+cgcraft-screenshot.png
 style.css
 script.js
 Favicon/
