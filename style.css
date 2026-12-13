@@ -307,12 +307,6 @@ nav a span {
     text-decoration: none;
 }
 
-.scroll-cue span {
-    color: #718a46;
-    font-size: 1rem;
-    margin-right: 8px;
-}
-
 .content-section {
     border-top: 1px solid var(--line);
     margin: 0 auto;
@@ -342,6 +336,10 @@ nav a span {
     font-weight: 600;
     letter-spacing: -.07em;
     line-height: 1.12;
+}
+
+.about-layout h2 span {
+    display: block;
 }
 
 .about-copy {
@@ -378,7 +376,7 @@ nav a span {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 245px;
+    min-height: 245px;
     padding: 24px;
     text-decoration: none;
     transition: background .2s ease, border-color .2s ease;
@@ -417,10 +415,9 @@ nav a span {
 
 .home-project-link {
     color: #577632;
-    display: inline-flex;
+    display: inline-block;
     font-size: .79rem;
     font-weight: 700;
-    gap: 8px;
     margin-top: 16px;
 }
 
@@ -456,11 +453,6 @@ nav a span {
     margin-bottom: 38px;
     text-decoration-color: var(--line);
     text-underline-offset: 4px;
-}
-
-.blockaid-back span {
-    color: #577632;
-    margin-right: 5px;
 }
 
 .projects-header .blockaid-tagline {
@@ -633,6 +625,23 @@ footer small {
     max-width: 650px;
 }
 
+#projects .project-featured-aside {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+#projects .project-featured-image {
+    border: 1px solid #cfd5c2;
+    border-radius: 6px;
+    display: block;
+    height: auto;
+    max-width: 260px;
+    width: 100%;
+}
+
 #projects .project-kicker {
     color: #64734b;
     font-family: var(--mono);
@@ -685,10 +694,9 @@ footer small {
 
 .project-link {
     color: #577632;
-    display: inline-flex;
+    display: inline-block;
     font-size: .79rem;
     font-weight: 700;
-    gap: 8px;
     margin-top: 16px;
     text-decoration: none;
 }
@@ -715,11 +723,6 @@ footer small {
     margin-bottom: 44px;
     text-decoration-color: var(--line);
     text-underline-offset: 4px;
-}
-
-.cgcraft-back span {
-    color: #577632;
-    margin-right: 5px;
 }
 
 .cgcraft-hero .eyebrow {
@@ -768,11 +771,69 @@ footer small {
     padding: 7px 12px;
 }
 
+.cgcraft-screenshot {
+    overflow: hidden;
+}
+
+.cgcraft-screenshot img {
+    aspect-ratio: 384 / 193;
+    border: 1px solid #ccd1c3;
+    border-radius: 7px;
+    box-shadow: 0 8px 20px rgba(34, 43, 36, .08);
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+    max-width: 100%;
+}
+
+.cgcraft-gallery {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cgcraft-screenshot-placeholder {
+    align-items: center;
+    aspect-ratio: 384 / 193;
+    background:
+        linear-gradient(135deg, rgba(201, 239, 119, .25), transparent 55%),
+        var(--panel);
+    border: 1px dashed #bdc4b4;
+    border-radius: 7px;
+    color: #78816f;
+    display: flex;
+    font-family: var(--mono);
+    font-size: .66rem;
+    justify-content: center;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
 .cgcraft-overview,
 .cgcraft-systems,
+.cgcraft-showcase,
 .cgcraft-notes {
     border-top: 1px solid var(--line);
     padding: 72px 28px;
+}
+
+.cgcraft-showcase-grid {
+    display: grid;
+    gap: 6vw;
+    grid-template-columns: .7fr 1.3fr;
+}
+
+.cgcraft-showcase-grid h2 {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -.07em;
+    line-height: 1.12;
+}
+
+.cgcraft-showcase-grid p {
+    color: var(--muted);
+    margin-top: 15px;
 }
 
 .cgcraft-overview-copy,
@@ -906,14 +967,29 @@ footer small {
         grid-template-columns: 1fr;
     }
 
-    .about-layout h2 br {
-        display: none;
+    .about-layout h2 span {
+        display: inline;
     }
 
     .cgcraft-overview-copy,
+    .cgcraft-showcase-grid,
     .cgcraft-notes-grid {
         gap: 25px;
         grid-template-columns: 1fr;
+    }
+
+    #projects .project-featured {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #projects .project-featured-aside {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    #projects .project-featured-image {
+        max-width: 384px;
     }
 
     footer {
@@ -1006,6 +1082,7 @@ footer small {
 
     .cgcraft-overview,
     .cgcraft-systems,
+    .cgcraft-showcase,
     .cgcraft-notes {
         padding: 56px 24px;
     }
