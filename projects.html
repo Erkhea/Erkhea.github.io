@@ -3,29 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Erkhea | Portfolio</title>
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A few projects and creative experiments by Erkhea, a developer from the UK.">
+    <title>Projects — Erkhea</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/jpg" href="Favicon/car.jpg">
 </head>
 
 <body>
 
-<nav>
+<nav aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Erkhea, home">erkhea<span class="brand-dot">.</span></a>
     <ul>
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="projects.html">Projects</a></li>
+        <li><a href="projects.html" aria-current="page">Projects <span aria-hidden="true">↗</span></a></li>
     </ul>
 </nav>
 
+<main>
 <header class="projects-header">
 
-    <h1> <span id="name"> Projects</h1>
+    <p class="eyebrow"><span class="status-dot"></span> A FEW THINGS I’VE MADE</p>
+    <h1>Selected <span>projects.</span></h1>
 
     <p>
         Here are some of the projects and experiences I've worked on.
@@ -39,18 +44,35 @@
 
     <div class="grid">
 
+        <article class="card project-featured">
+            <div class="project-featured-copy">
+                <p class="project-kicker">Featured project · Game development</p>
+                <h3>CGCraft</h3>
+                <p>
+                    A Minecraft-inspired 2D sandbox game built in Python for the Casio fx-CG100.
+                    The project explores procedural terrain, block-based worlds and game systems
+                    designed around the limits of a graphing calculator.
+                </p>
+            </div>
+            <div class="project-tags" aria-label="Project technologies and platform">
+                <span>Python</span>
+                <span>Casio fx-CG100</span>
+                <span>Procedural generation</span>
+            </div>
+        </article>
+
         <div class="card">
 
             <h3>BlockAid Production</h3>
 
             <p>
-                Research volunteer for a charity. Collecting information,
-                analysing potential other contestents for the project.
+                Research volunteer for a charity. Collecting information
+                and analysing potential participants for the project.
             </p>
 
         </div>
         
-        <a href="https://github.com/Erkhea/Kebab-Empire" target="_blank" class="card">
+        <a href="https://github.com/Erkhea/Kebab-Empire" target="_blank" rel="noopener noreferrer" class="card">
 
             <h3>Kebab Empire</h3>
             <p>
@@ -61,7 +83,7 @@
 
         </a>
 
-        <a href="https://example-restuarnt-webpage.github.io/" target="_blank" class="card">
+        <a href="https://example-restuarnt-webpage.github.io/" target="_blank" rel="noopener noreferrer" class="card">
 
             <h3>Example Restaurant Website</h3>
             <p>
@@ -74,10 +96,13 @@
     </div>
 
 </section>
+</main>
 
 <footer>
-    <p>© 2026 Erkhea • Built with HTML, CSS & JS</p>
-    <p>Contact: <a href="mailto:Erkhea@protonmail.com" style="color: #fff;">Erkhea@protonmail.com</a></p>
+    <a class="brand footer-brand" href="index.html">erkhea<span class="brand-dot">.</span></a>
+    <p>Made with curiosity, HTML, CSS &amp; JavaScript.</p>
+    <a href="mailto:Erkhea@protonmail.com">Erkhea@protonmail.com <span aria-hidden="true">↗</span></a>
+    <small>© 2026 Erkhea</small>
 </footer>
 
 <script src="script.js"></script>
