@@ -25,12 +25,13 @@ window.addEventListener("DOMContentLoaded", () => {
         .map(letter => `<span class="name-letter">${letter}</span>`)
         .join("");
 
-    document.querySelectorAll("#name .name-letter").forEach(letter => {
-        letter.style.color = "#70C9CC";
+    const initialColors = new Set();
 
+    document.querySelectorAll("#name .name-letter").forEach(letter => {
+        letter.style.color = getRandomVibrantColor(initialColors);
         letter.addEventListener("mouseenter", () => {
             letter.style.color = getRandomVibrantColor(
-                new Set(["#70C9CC"])
+                new Set([letter.style.color])
             );
         });
     });
